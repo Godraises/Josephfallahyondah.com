@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph Fallah Yondah | ICT Consultant & Developer</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        
+        /* Variables & Reset */
+        :root {
+            --primary-color: #003366; /* Deep Navy Blue */
+            --secondary-color: #00A8E8; /* Bright Tech Blue */
+            --accent-color: #f39c12; /* Golden/Orange for highlights */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+            --nav-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* Utilities */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            transition: var(--transition);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 0;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .logo span {
+            display: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.7)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: var(--nav-height);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn Up 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .hero h1 span {
+            color: var(--secondary-color);
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 35px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cccccc;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--white);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--secondary-color);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+        }
+
+        .info-list li i {
+            color: var(--secondary-color);
+            margin-right: 15px;
+            font-size: 1.1rem;
+            width: 25px;
+        }
+        
+        .info-list strong {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        /* Timeline/Experience */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: #e0e0e0;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 50px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--white);
+            border: 4px solid var(--secondary-color);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 25px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .timeline-content .company {
+            display: block;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .timeline-content .date {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--white);
+            background: var(--secondary-color);
+            padding: 4px 12px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+        }
+        
+        .skill-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Education & Certs */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .edu-card, .cert-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .edu-card h3, .cert-card h3 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edu-item {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        .edu-item strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .edu-item span {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .cert-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cert-tag {
+            background: #e3f2fd;
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .cert-tag:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Contact */
+        .contact-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-wrapper {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-card {
+            background: var(--bg-light);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 280px;
+            flex: 1;
+            transition: var(--transition);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .contact-card a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        
+        .contact-card a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        /* Gallery & Lightbox */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .gallery-trigger {
+            cursor: pointer;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            font-weight: bold;
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            color: var(--secondary-color);
+            transform: scale(1.2);
+        }
+
+        .lightbox-prev, .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            color: var(--white);
+            cursor: pointer;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--secondary-color);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .about-grid, .edu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) {
+                text-align: left;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                height: calc(100vh - var(--nav-height));
+                top: var(--nav-height);
+                background-color: var(--white);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                width: 70%;
+                transform: translateX(100%);
+                transition: transform 0.4s ease-in-out;
+                box-shadow: -5px 0 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.nav-active {
+                transform: translateX(0%);
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+                padding: 0 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo"><img src="assets/images/JFY2.jpeg" alt="JFY Logo"></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Hi, I'm <span>Joseph Fallah Yondah</span></h1>
+            <h2>ICT Consultant & Full Stack Developer</h2>
+            <p>Accomplished IT Professional with 7+ years of experience in Systems Integration, Technical Support, Asset Management, and Digital Services. Expert in Microsoft 365, Drupal, and Network Infrastructure.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">Hire Me</a>
+                <a href="#experience" class="btn btn-secondary">View My Work</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="assets/images/JFY1.jpeg" alt="Joseph Fallah Yondah" loading="lazy"
+                         style="cursor: pointer; transition: transform 0.3s ease;" class="gallery-trigger">
+                </div>
+                <div class="about-text">
+                    <p>I am an accomplished IT Professional based in <strong>Freetown, Sierra Leone</strong>. I specialize in ensuring compliance, managing networks, and maintaining rigorous backup systems for international organizations and local enterprises.</p>
+                    <p>My expertise spans IT support, asset management, server maintenance, Microsoft 365 administration, and power backup systems (Solar, Generators, UPS). I am adept at documentation, user training, and technical operations within global frameworks. I am fluent in English, with conversational skills in French and Portuguese.</p>
+                    
+                    <ul class="info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> Freetown, Sierra Leone</li>
+                        <li><i class="fas fa-envelope"></i> <strong>Email:</strong> josephfallahyondahsnr@gmail.com</li>
+                        <li><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> +232 77 522 217</li>
+                        <li><i class="fas fa-language"></i> <strong>Languages:</strong> English, French, Portuguese</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+                
+                <!-- Job 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>ICT Consultant</h3>
+                        <span class="company">TpGROUP, Sierra Leone</span>
+                        <span class="date">Oct 2024 - Present</span>
+                        <p>Specializing in Systems Integration, Technical Support, and Digital Services. I maintain workflows, perform UI designs/coding, and ensure software stability via regression and unit testing. I regularly collaborate with stakeholders to refine functional requirements.</p>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Learning Passport Tech. Specialist</h3>
+                        <span class="company">UNICEF, Sierra Leone</span>
+                        <span class="date">Nov 2022 - May 2024</span>
+                        <p>Supported scaling of e-learning technologies for +20,000 users. Facilitated 100% upload of the MBSSE national curriculum and conducted training for 2,590 educators across eight districts. Achieved an 85% increase in user engagement through data analysis initiatives.</p>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Software Developer & Admin Assistant</h3>
+                        <span class="company">TpISENT SL Limited</span>
+                        <span class="date">Oct 2019 - Nov 2022</span>
+                        <p>Developed web and mobile apps using Drupal CMS. Managed administrative processes including NASSIT/NRA payments and digitized WAEC past questions for the TpLEARN platform. Trained 20 teachers and 500 pupils on platform interaction.</p>
+                    </div>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Business Analyst Intern</h3>
+                        <span class="company">LAMTECH Consulting Enterprises</span>
+                        <span class="date">Jan 2016 - Oct 2018</span>
+                        <p>Streamlined operations through comprehensive data analysis and contributed to informed decision-making processes within the organization.</p>
+                    </div>
+                </div>
+                
+                <!-- Job 5 -->
+                 <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Presiding Officer</h3>
+                        <span class="company">National Electoral Commission</span>
+                        <span class="date">Dec 2017 & Mar 2018</span>
+                        <p>Managed polling stations, trained staff, and supervised voting procedures during national and local elections to ensure integrity and procedural accuracy.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-server"></i>
+                    <h3>IT Operations</h3>
+                    <p>Server Admin, Network Management, DNS, Active Directory, DHCP, Windows OS, M365 Admin, Power Backup Systems (UPS/Solar/Gen).</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Programming</h3>
+                    <p>Python, R, HTML/CSS, JavaScript, Kubernetes, Cloud Native Essentials.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Software & Tools</h3>
+                    <p>Git/GitHub, Jira, Confluence, WordPress, Drupal CMS, SQL, Linux, MS Office Suites.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Data & AI</h3>
+                    <p>Data Analysis, AI Fundamentals, Machine Learning, Deep Learning, Sustainable Tech Practices.</p>
+                </div>
+                 <div class="skill-card">
+                    <i class="fas fa-tasks"></i>
+                    <h3>Management</h3>
+                    <p>IT Asset Management, Helpdesk Support, Compliance Monitoring, Agile/Scrum Methodology, Technical Writing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Education & Certifications</h2>
+            
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Academic Degrees</h3>
+                    <div class="edu-item">
+                        <strong>MSc Information Systems Management</strong>
+                        <span>Njala University of Sierra Leone (2024)</span>
+                    </div>
+                    <div class="edu-item">
+                        <strong>BA (Hons) Library, Archive & Info Studies</strong>
+                        <span>Fourah Bay College, University of Sierra Leone (2020)</span>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <h3><i class="fas fa-certificate"></i> Key Certifications</h3>
+                    <div class="cert-tags">
+                        <span class="cert-tag">LFS250: Kubernetes & Cloud Native</span>
+                        <span class="cert-tag">Monitoring & Evaluation (IRC)</span>
+                        <span class="cert-tag">Leadership Essential</span>
+                        <span class="cert-tag">AI Starter Kit (ALX)</span>
+                        <span class="cert-tag">Scrum Master</span>
+                        <span class="cert-tag">Drupal Development</span>
+                        <span class="cert-tag">Python Bootcamp</span>
+                        <span class="cert-tag">Deep Learning A-Z</span>
+                        <span class="cert-tag">MS Career Essentials</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <p>I am currently available for new opportunities in ICT Consulting and Software Development. Feel free to reach out!</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p><a href="mailto:josephfallahyondahsnr@gmail.com">josephfallahyondahsnr@gmail.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>WhatsApp</h3>
+                    <p><a href="https://wa.me/23277522217" target="_blank">+232 77 522 217</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-linkedin"></i>
+                    <h3>LinkedIn</h3>
+                    <p><a href="https://www.linkedin.com/in/joseph-fallah-yondah" target="_blank">Connect with me</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" src="" alt="">
+        <span class="lightbox-prev">&#10094;</span>
+        <span class="lightbox-next">&#10095;</span>
+        <p class="lightbox-counter"></p>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/joseph-fallah-yondah" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:josephfallahyondahsnr@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>&copy; <span id="year"></span> Joseph Fallah Yondah. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Mobile Menu Toggle
+            const burger = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('.nav-links');
+            const navLinks = document.querySelectorAll('.nav-links li a');
+
+            burger.addEventListener('click', () => {
+                // Toggle Nav
+                nav.classList.toggle('nav-active');
+
+                // Burger Animation
+                const icon = burger.querySelector('i');
+                if(nav.classList.contains('nav-active')){
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (nav.classList.contains('nav-active')) {
+                        nav.classList.remove('nav-active');
+                        burger.querySelector('i').classList.remove('fa-times');
+                        burger.querySelector('i').classList.add('fa-bars');
+                    }
+                });
+            });
+
+            // 2. Dynamic Year in Footer
+            const yearSpan = document.getElementById('year');
+            const currentYear = new Date().getFullYear();
+            yearSpan.textContent = currentYear;
+
+            // 3. Highlight Active Section on Scroll
+            const sections = document.querySelectorAll("section");
+            const header = document.querySelector("header");
+            
+            window.addEventListener("scroll", () => {
+                let current = "";
+                const scrollPosition = window.scrollY + 100; // Offset
+
+                // Check header separately
+                if(scrollPosition < (header.offsetHeight / 2) + header.offsetTop) {
+                    current = "home";
+                } else {
+                    sections.forEach((section) => {
+                        const sectionTop = section.offsetTop;
+                        const sectionHeight = section.clientHeight;
+                        if (scrollPosition >= sectionTop) {
+                            current = section.getAttribute("id");
+                        }
+                    });
+                }
+                
+                // If scroll is at the very top, set to home
+                if(window.scrollY < 50) current = "home";
+
+                navLinks.forEach((li) => {
+                    li.classList.remove("active");
+                    if (li.getAttribute("href").includes(current)) {
+                        li.classList.add("active");
+                    }
+                });
+            });
+
+            // 4. Lightbox Gallery
+            const lightbox = document.getElementById('lightbox');
+            const lightboxContent = document.querySelector('.lightbox-content');
+            const lightboxClose = document.querySelector('.lightbox-close');
+            const lightboxPrev = document.querySelector('.lightbox-prev');
+            const lightboxNext = document.querySelector('.lightbox-next');
+            const lightboxCounter = document.querySelector('.lightbox-counter');
+            const galleryTriggers = document.querySelectorAll('.gallery-trigger');
+            
+            let galleryImages = ['assets/images/JFY1.jpeg'];
+            let currentIndex = 0;
+
+            function openLightbox(index) {
+                currentIndex = index;
+                lightboxContent.src = galleryImages[currentIndex];
+                lightbox.classList.add('active');
+                updateCounter();
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+            }
+
+            function nextImage() {
+                currentIndex = (currentIndex + 1) % galleryImages.length;
+                lightboxContent.src = galleryImages[currentIndex];
+                updateCounter();
+            }
+
+            function prevImage() {
+                currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+                lightboxContent.src = galleryImages[currentIndex];
+                updateCounter();
+            }
+
+            function updateCounter() {
+                if (galleryImages.length > 1) {
+                    lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+                }
+            }
+
+            // Event Listeners
+            galleryTriggers.forEach((img, index) => {
+                img.addEventListener('click', () => openLightbox(index));
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', prevImage);
+            lightboxNext.addEventListener('click', nextImage);
+
+            // Keyboard Navigation
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') prevImage();
+                if (e.key === 'ArrowRight') nextImage();
+            });
+
+            // Close on background click
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+        });
+    </script>
+</body>
+</html>
